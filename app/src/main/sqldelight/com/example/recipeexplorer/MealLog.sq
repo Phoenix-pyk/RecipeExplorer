@@ -1,0 +1,31 @@
+-- One row = one meal I saved (Planned) or cooked (Cooked).
+-- SQLDelight reads this file and generates Kotlin (a meallog data class)
+
+CREATE TABLE MealLog (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    mealId TEXT NOT NULL,          -- TheMealDB's idMeal (a reference, not a copy)
+    mealName TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PLANNED',   -- 'PLANNED' or 'COOKED'
+    cookedOn TEXT,                 -- null until cookedI
+    rating INTEGER,                -- 1 to 5, null until cooked
+    notes TEXT NOT NULL DEFAULT ''
+);
+--functions to query
+selectAll:
+SELECT * FROM MealLog ORDER BY id DESC;
+
+selectById:
+SELECT * FROM MealLog WHERE id = ?;
+
+countAll:
+SELECT COUNT(*) FROM MealLog;
+
+insertLog:
+INSERT INTO MealLog(mealId, mealName, status, cookedOn, rating, notes)
+VALUES (?, ?, ?, ?, ?, ?);
+
+updateLog:
+UPDATE MealLog SET status = ?, cookedOn = ?, rating = ?, notes = ? WHERE id = ?;
+
+deleteById:
+DELETE FROM MealLog WHERE id = ?;
